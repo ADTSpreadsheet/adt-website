@@ -112,18 +112,24 @@ form.addEventListener('submit',async event=>{
  try{
   const response=await fetch(QUOTATION_API,{method:'POST',body});
   result=await response.json();
-  if(!response.ok||result.ok!==true||!result.requestId){alert(result.message||'ไม่สามารถยืนยันการส่งคำขอได้ กรุณาติดต่อบริษัทก่อนส่งซ้ำ');return;}
+  if(!response.ok||result?.ok!==true||typeof result.requestId!=='string'||!result.requestId.trim()){alert(result?.message||'ไม่สามารถยืนยันการส่งคำขอได้ กรุณาติดต่อบริษัทก่อนส่งซ้ำ');return;}
   submitted=true;
   try{sessionStorage.removeItem(key);}catch(e){}
  }catch(e){alert('ไม่สามารถยืนยันผลการส่งได้ กรุณาติดต่อบริษัทก่อนส่งซ้ำ ข้อมูลเดิมยังอยู่ในหน้านี้');return;}
  finally{submitting=false;for(const el of disabled)el.disabled=false;buttonText(submitted?'ส่งคำขอแล้ว':'ส่งคำขอใบเสนอราคา');if(submitButton)submitButton.disabled=submitted;}
- const summary=$('summary');summary.replaceChildren();const notice=document.createElement('p');notice.textContent='ระบบรับคำขอแล้ว บริษัทจะจัดส่งใบเสนอราคาทางอีเมลภายใน 3 วันทำการ';summary.append(notice);const rows=[['เลขอ้างอิงคำขอ',result.requestId],['ผู้ติดต่อ',data.get('name')],['ประเภทโครงการ',data.get('type')],['สถานที่',[data.get('subdistrict'),data.get('district'),data.get('province')].filter(Boolean).join(' / ')],['พื้นที่กว้าง × ยาว',footprint()===null?'ยังไม่ระบุ':footprint().toLocaleString('th-TH')+' ตร.ม.'],['พื้นที่รวมทุกชั้น',data.get('area')?data.get('area')+' ตร.ม.':'รอตรวจสอบ'],['ความสูง',data.get('height')?data.get('height')+' ม.':'รอตรวจสอบ'],['อีเมลรับใบเสนอราคา',data.get('email')]];for(const [key,value] of rows){const p=document.createElement('p');p.textContent=key+': '+value;summary.append(p);}const selected=data.getAll('services');const heading=document.createElement('h3');heading.textContent='ขอบเขตบริการที่ต้องการ';summary.append(heading);for(const [title,en,items] of serviceGroups){const chosen=items.filter(i=>selected.includes(i));if(!chosen.length)continue;const h=document.createElement('h4');h.textContent=title;summary.append(h);const ul=document.createElement('ul');for(const item of chosen){const li=document.createElement('li');li.textContent=item;ul.append(li);}summary.append(ul);}if(String(data.get('other_services')||'').trim()){const p=document.createElement('p');p.textContent='บริการเพิ่มเติม: '+data.get('other_services');summary.append(p);}const ah=document.createElement('h3');ah.textContent='ไฟล์แนบที่ส่งพร้อมคำขอ';summary.append(ah);for(const f of attachments){const p=document.createElement('p');p.textContent=f.name+' — '+formatBytes(f.size);summary.append(p);}if(!attachments.length){const p=document.createElement('p');p.textContent='ไม่มีไฟล์แนบ';summary.append(p);}const docs=['แบบคำขอและเอกสารเจ้าของโครงการ','เอกสารสิทธิ์ที่ดิน','แผนผังบริเวณและแบบสถาปัตยกรรม','แบบโครงสร้างและรายการคำนวณตามเกณฑ์','แบบระบบประกอบอาคารตามความจำเป็น','เอกสารผู้ประกอบวิชาชีพตามที่กฎหมายกำหนด'];if(data.get('type')==='โรงงาน')docs.push('ตรวจสอบข้อกำหนดเฉพาะกิจการโรงงาน');if(data.get('operation')!=='ก่อสร้างใหม่')docs.push('ตรวจสอบแบบและเอกสารอนุญาตอาคารเดิม รวมถึงประเภทคำขอที่เหมาะสม');$('checklist').replaceChildren();for(const doc of docs){const li=document.createElement('li');li.textContent=doc;$('checklist').append(li);}$('result').hidden=false;$('layout').hidden=true;form.hidden=true;$('result').focus();$('result').scrollIntoView({behavior:'smooth'});
- $('edit').hidden=true;
+ $('requestId').textContent=String(result.requestId);
+ $('recipientEmail').textContent=String(data.get('email')||'');
+ $('layout').hidden=true;form.hidden=true;$('draftNotice').hidden=true;
+ $('result').hidden=false;$('result').focus({preventScroll:true});$('result').scrollIntoView({behavior:'smooth',block:'start'});
+ attachments.length=0;renderAttachments();
 });
-$('edit').addEventListener('click',()=>{if(submitted)return;$('result').hidden=true;$('layout').hidden=false;form.hidden=false;form.scrollIntoView({behavior:'smooth'});});
+$('copyRequestId').addEventListener('click',async()=>{
+ const id=$('requestId').textContent;
+ try{await navigator.clipboard.writeText(id);$('copyStatus').textContent='คัดลอกเลขอ้างอิงแล้ว';}
+ catch(e){const range=document.createRange();range.selectNodeContents($('requestId'));const selection=window.getSelection();if(selection){selection.removeAllRanges();selection.addRange(range);}$('copyStatus').textContent='กรุณาคัดลอกเลขอ้างอิงด้วยตนเอง';}
+});
 
-
-/* ADT V1.5 — section confirmation and email integration */
+/* ADT V1.6 — section confirmation and email integration */
 const sections=Array.from(form.querySelectorAll(':scope > section')).slice(0,6);
 const weights=[15,15,30,25,10,5];
 const titles=['ข้อมูลผู้ติดต่อ','ประเภทโครงการ','รายละเอียดโครงการ','ขอบเขตบริการ','ความพร้อมโครงการ','ข้อมูลเพิ่มเติม'];
