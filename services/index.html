@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ขอบเขตการให้บริการ | ADT Civil Building and Technology</title>
+<meta name="description" content="บริการออกแบบอาคาร โรงงาน สะพาน กำแพงกันดิน ฐานราก และที่ปรึกษาวิศวกรรม โดย ADT Civil Building and Technology">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --navy:#06152d;--navy2:#0a2855;--blue:#1677ff;--yellow:#ffc928;
+  --green:#17b26a;--orange:#ff8a1f;--red:#ef3d48;--ink:#142033;
+  --muted:#6c7a90;--line:#dce5ef;--paper:#fff;--surface:#f4f7fb;
+  --shadow:0 18px 50px rgba(4,27,60,.12);--radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Prompt",sans-serif;color:var(--ink);background:var(--surface)}
+a{color:inherit} img{display:block;max-width:100%}
+.container{width:min(1380px,calc(100% - 40px));margin:auto}
+.topbar{padding:8px 16px;text-align:center;color:#fff;background:linear-gradient(90deg,#ef303b,#ff7f1e);font-size:.9rem;font-weight:700}
+header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.brand{display:flex;align-items:center;flex:0 0 auto;text-decoration:none}
+.logo-full{width:250px;height:auto;display:block;object-fit:contain;max-height:62px}
+nav{display:flex;align-items:center;justify-content:flex-end;gap:30px;min-width:0}
+nav>a{text-decoration:none;color:#263650;font-size:1.06rem;font-weight:700;line-height:1.45;letter-spacing:.01em}
+nav>a:hover{color:var(--blue)}
+.nav-cta{padding:14px 24px;border-radius:999px;color:#fff!important;background:var(--blue);box-shadow:0 10px 24px rgba(22,119,255,.22)}
+/* Engineering services dropdown and responsive navigation */
+.nav{position:relative;gap:20px}
+nav{gap:clamp(12px,1.5vw,24px)}
+nav>a,.nav-dropdown>summary{font-size:1rem;white-space:nowrap}
+.nav-dropdown{position:relative}
+.nav-dropdown>summary{list-style:none;cursor:pointer;color:#263650;font-weight:700;display:flex;align-items:center;gap:7px;padding:12px 0}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.nav-dropdown>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.nav-dropdown[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.nav-dropdown>summary:hover,.nav-dropdown[open]>summary{color:var(--blue)}
+.dropdown-menu{position:absolute;top:100%;left:0;min-width:280px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:1001}
+.dropdown-menu a{display:block;padding:12px 14px;border-radius:9px;text-decoration:none;color:#263650;font-size:.95rem;font-weight:600;white-space:nowrap}
+.dropdown-menu a:hover,.dropdown-menu a:focus-visible{background:#edf5ff;color:var(--blue)}
+.dropdown-menu .quotation-link{color:#075fc4}
+.nav-toggle{display:none;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font:600 .95rem "Prompt",sans-serif;cursor:pointer}
+@media(max-width:1220px){
+  .nav-toggle{display:inline-flex}
+  .nav{min-height:76px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 115px);overflow-y:auto;padding:14px;background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:var(--shadow);align-items:stretch;gap:4px;flex-direction:column}
+  nav.is-open{display:flex}
+  nav>a,.nav-dropdown>summary{padding:12px 14px;white-space:normal}
+  .dropdown-menu{position:static;min-width:0;box-shadow:none;margin:0 8px 8px;background:#f4f7fb}
+  .dropdown-menu a{white-space:normal}
+  .nav-cta{text-align:center;margin-top:6px}
+}
+@media(max-width:380px){.logo-full{width:175px}.nav{gap:8px}.nav-toggle{padding:8px 10px}}
+
+nav>a[aria-current=page]{color:var(--blue)}
+
+.nav-dropdown.current>summary,.dropdown-menu a[aria-current=page]{color:var(--blue)}
+.services-hero{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:72px 0 80px}.eyebrow{font-size:.85rem;letter-spacing:.12em;color:#a9ceff;font-weight:600}.services-hero h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.3;margin:12px 0}.services-hero p{max-width:850px;color:#dbeafe;line-height:1.85}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;border-radius:10px;background:var(--blue);color:white;padding:13px 22px;font-weight:600;text-decoration:none}.btn.secondary{background:white;color:var(--navy2);border:1px solid var(--line)}.section{padding:48px 0}.section h2{color:var(--navy2);font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 8px}.intro{color:var(--muted);line-height:1.8;margin:0 0 24px}.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.service-card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 8px 25px rgba(4,27,60,.06);display:flex;flex-direction:column;align-items:flex-start}.number{display:inline-block;background:#eaf3ff;color:#075fc4;padding:8px 14px;border-radius:10px;font:700 1.1rem Inter,sans-serif}.service-card h3{color:var(--navy2);margin:16px 0 4px;font-size:1.22rem}.english{font-size:.82rem;color:#526a88}.service-card p{line-height:1.8;color:#526176;font-size:.95rem}.service-card a{margin-top:auto;color:#075fc4;text-decoration:none;font-weight:600;padding-top:10px}.service-card a:hover{text-decoration:underline}.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);box-shadow:var(--shadow)}.scope-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;list-style:none;padding:0}.scope-grid li{border-bottom:1px solid var(--line);padding:12px 0;line-height:1.7}.scope-grid li::before{content:'✓';color:var(--green);font-weight:700;margin-right:10px}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.steps h3{color:var(--navy2);font-size:1.05rem}.steps p{color:var(--muted);line-height:1.7;font-size:.9rem}.cta{background:var(--navy2);color:white;border-radius:22px;padding:clamp(24px,4vw,48px);margin-bottom:48px}.cta h2{margin:0 0 10px;color:white}.cta p{line-height:1.8;color:#dbeafe}.note{color:var(--muted);font-size:.87rem;line-height:1.8}footer{background:var(--navy);color:white;padding:28px 0}.footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.footer-links a{text-decoration:none;color:#dbeafe;font-size:.85rem}.footer p{margin:0}@media(max-width:1000px){.service-grid,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.service-grid,.scope-grid,.steps{grid-template-columns:1fr}.container{width:calc(100% - 28px)}.services-hero{padding:42px 0}.section{padding:32px 0}.logo-full{width:190px}}@media(max-width:380px){.logo-full{width:175px}}
+</style>
+</head><body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="/" aria-label="ADTSpreadsheet หน้าแรก">
+      <img
+        class="logo-full"
+        src="/assets/images/logo-full.png"
+        alt="ADTSpreadsheet Engineering Software"
+      >
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="mainNav" aria-expanded="false">☰ เมนู</button>
+    <nav id="mainNav" aria-label="เมนูหลัก">
+      <a href="/about/">เกี่ยวกับ ADTSpreadsheet</a>
+      <a href="/seminar/">อบรมและสัมมนา</a>
+      <a href="/software/">ADT Software</a>
+      <details class="nav-dropdown current" id="engineeringDropdown">
+        <summary>บริการวิศวกรรม</summary>
+        <div class="dropdown-menu">
+          <a href="/services/" aria-current="page">ขอบเขตการให้บริการ</a>
+          <a href="/portfolio/">ผลงานออกแบบ</a>
+          <a class="quotation-link" href="/quotation/">ขอใบเสนอราคางานออกแบบ</a>
+        </div>
+      </details>
+      <a href="/articles/">บทความวิศวกรรม</a>
+      <a href="/contact/">ติดต่อเรา</a>
+      <a class="nav-cta" href="/member/">สมัครสมาชิก</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+<section class="services-hero"><div class="container"><div class="eyebrow">ADT CIVIL BUILDING AND TECHNOLOGY</div><h1>ขอบเขตการให้บริการ</h1><div class="eyebrow">ENGINEERING SERVICES</div><p>บริการออกแบบและให้คำปรึกษาด้านวิศวกรรมโยธาและวิศวกรรมโครงสร้าง ตั้งแต่อาคารพักอาศัย โรงงานอุตสาหกรรม ไปจนถึงกำแพงกันดิน สะพาน และโครงสร้างพิเศษ โดยพิจารณาความปลอดภัย ความเหมาะสมในการก่อสร้าง และความคุ้มค่าของโครงการ</p><div class="actions"><a class="btn" href="/contact/">ปรึกษาโครงการ</a><a class="btn secondary" href="/portfolio/">ชมผลงานออกแบบ</a></div></div></section>
+<section class="container section"><h2>ประเภทงานออกแบบ</h2><p class="intro">เลือกประเภทงานที่ตรงกับโครงการของคุณ</p><div class="service-grid"><article class="service-card"><span class="number">01</span><h3>อาคารพักอาศัย</h3><span class="english">Residential Buildings</span><p>บ้านพักอาศัย บ้านหลายชั้น และอาคารพักอาศัยรวม</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">02</span><h3>อาคารพาณิชย์และสำนักงาน</h3><span class="english">Commercial &amp; Office Buildings</span><p>อาคารสำนักงาน ร้านค้า และอาคารประกอบธุรกิจ</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">03</span><h3>โรงงานและคลังสินค้า</h3><span class="english">Industrial Buildings &amp; Warehouses</span><p>โรงงาน โกดังสินค้า อาคารโครงสร้างเหล็กและคอนกรีตเสริมเหล็ก</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">04</span><h3>อาคารอเนกประสงค์</h3><span class="english">Multipurpose Buildings</span><p>อาคารโดม สนามกีฬา หลังคาโครงถัก และอาคารช่วงพาดยาว</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">05</span><h3>กำแพงกันดินและป้องกันตลิ่ง</h3><span class="english">Retaining Walls &amp; Bank Protection</span><p>กำแพงกันดินคอนกรีตเสริมเหล็ก ระบบ Sheet Pile และโครงสร้างป้องกันตลิ่ง</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">06</span><h3>สะพานและโครงสร้างพิเศษ</h3><span class="english">Bridges &amp; Special Structures</span><p>สะพานคนเดิน สะพานเหล็ก และโครงสร้างรูปแบบพิเศษ</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">07</span><h3>ฐานรากและระบบเสาเข็ม</h3><span class="english">Foundations &amp; Pile Systems</span><p>ฐานรากแผ่ ฐานรากเสาเข็ม ฐานรากเครื่องจักร และการวิเคราะห์เสาเข็มเยื้องศูนย์</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">08</span><h3>ปรับปรุงและเสริมกำลังโครงสร้าง</h3><span class="english">Structural Renovation &amp; Strengthening</span><p>ตรวจสอบโครงสร้างเดิม ต่อเติมอาคาร และออกแบบเสริมกำลัง</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">09</span><h3>พื้นอุตสาหกรรม</h3><span class="english">Industrial Floor Systems</span><p>Slab on Ground, Slab on Pile และพื้นรับน้ำหนักสูง</p><a href="/contact/">สอบถามบริการนี้ →</a></article>
+<article class="service-card"><span class="number">10</span><h3>งานโยธาและสาธารณูปโภค</h3><span class="english">Civil &amp; Infrastructure Works</span><p>ถนนภายในโครงการ ระบบระบายน้ำ และงานปรับปรุงพื้นที่</p><a href="/contact/">สอบถามบริการนี้ →</a></article></div></section>
+<section class="container section"><div class="panel"><h2>ขอบเขตการส่งมอบงาน</h2><p class="intro">กำหนดรายการส่งมอบตามความต้องการและข้อตกลงของแต่ละโครงการ</p><ul class="scope-grid"><li>งานออกแบบสถาปัตยกรรม</li><li>งานวิเคราะห์และออกแบบโครงสร้าง</li><li>งานออกแบบระบบประกอบอาคาร</li><li>แบบก่อสร้าง (Construction Drawings)</li><li>รายการคำนวณ (Structural Calculations)</li><li>ถอดปริมาณและประมาณราคา (BOQ)</li><li>เอกสารประกอบการขออนุญาตก่อสร้าง</li><li>ให้คำปรึกษาด้านวิศวกรรม</li></ul><p class="note">การรับงานและการลงนามรับรองแบบเป็นไปตามขอบเขตวิชาชีพของผู้รับผิดชอบและกฎหมายที่เกี่ยวข้อง งานเฉพาะทางและงานระบบประกอบอาคารพิจารณาความพร้อมของทีมงานเป็นรายโครงการ</p></div></section>
+<section class="container section"><h2>ขั้นตอนการให้บริการ</h2><div class="steps"><article class="service-card"><span class="number">01</span><h3>รับข้อมูลโครงการ</h3><p>สอบถามความต้องการ ขนาดพื้นที่ สถานที่ และลักษณะงาน</p></article><article class="service-card"><span class="number">02</span><h3>กำหนดขอบเขตและเสนอราคา</h3><p>พิจารณาข้อมูลเบื้องต้นและจัดทำข้อเสนอการให้บริการ</p></article><article class="service-card"><span class="number">03</span><h3>ดำเนินการออกแบบ</h3><p>วิเคราะห์ ออกแบบ และประสานงานตามขอบเขตที่ตกลง</p></article><article class="service-card"><span class="number">04</span><h3>ส่งมอบงาน</h3><p>ส่งมอบแบบ รายการคำนวณ และเอกสารตามสัญญา</p></article></div></section>
+<section class="container cta"><h2>เริ่มต้นโครงการของคุณกับ ADT</h2><p>แจ้งรายละเอียดโครงการเพื่อให้ทีมงานพิจารณาขอบเขตและค่าบริการออกแบบเบื้องต้น</p><div class="actions"><a class="btn" href="/contact/">ติดต่อสอบถาม / ขอใบเสนอราคา</a><a class="btn secondary" href="/portfolio/">ดูผลงานออกแบบ</a></div></section>
+</main>
+<footer><div class="container footer"><p><strong>ADT Spreadsheet</strong><br>ซอฟต์แวร์ ความรู้ และเครื่องมือสำหรับวิศวกรไทย</p><div class="footer-links"><a href="/">หน้าแรก</a><a href="/about/">เกี่ยวกับเรา</a><a href="/seminar/adt-pilefix">อบรม 9 สิงหาคม</a><a href="/software/adt-pilefix/">ADT-PILEFiX</a><a href="/member/">สมาชิก</a><a href="/articles/">บทความ</a><a href="/contact/">ติดต่อเรา</a><a href="/admin/">Admin เข้าระบบ</a></div></div></footer>
+<script>
+(function initNavigation(){
+  const nav = document.getElementById("mainNav");
+  const toggle = document.getElementById("navToggle");
+  const dropdown = document.getElementById("engineeringDropdown");
+  const mobile = window.matchMedia("(max-width:1220px)");
+  function closeNav(){
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    dropdown.open = false;
+  }
+  toggle.addEventListener("click", () => {
+    if(nav.classList.contains("is-open")) closeNav();
+    else { nav.classList.add("is-open"); toggle.setAttribute("aria-expanded", "true"); }
+  });
+  document.addEventListener("click", event => {
+    if(!dropdown.contains(event.target)) dropdown.open = false;
+    if(!nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
+  });
+  document.addEventListener("keydown", event => {
+    if(event.key !== "Escape") return;
+    if(dropdown.open){ dropdown.open = false; dropdown.querySelector("summary").focus(); }
+    else if(nav.classList.contains("is-open")){ closeNav(); toggle.focus(); }
+  });
+  mobile.addEventListener("change", closeNav);
+})();
+</script>
+
+</body></html>
