@@ -180,6 +180,33 @@ footer{padding:42px 0;color:#cbd8e7;background:#031025}
 @media(max-width:700px){.seminar-live{padding:36px 0 48px}.seminar-live-body{padding:22px 16px}.seminar-live-grid{grid-template-columns:1fr}.btn-register-seminar{width:100%;padding:0 20px}}
 @media(max-width:1220px){.logo-full{width:230px}nav{display:none}.count-card,.status-layout,.product{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.articles{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.logo-full{width:210px;max-height:54px}.hero{aspect-ratio:auto;min-height:350px}.hero-slide img{min-height:350px}.hero-actions{position:static;padding:16px;background:#031025}.slider-dots{bottom:18px}.slider-arrow{display:none}.hero-actions,.hero-actions .btn{width:100%}.count-wrap{margin-top:0}.count-card{border-radius:0 0 var(--radius) var(--radius)}.count-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.count-item strong{font-size:1.3rem}.kpis,.two-grid,.features,.articles{grid-template-columns:1fr}.section{padding:56px 0}}
+
+/* Engineering services dropdown and responsive navigation */
+.nav{position:relative;gap:20px}
+nav{gap:clamp(12px,1.5vw,24px)}
+nav>a,.nav-dropdown>summary{font-size:1rem;white-space:nowrap}
+.nav-dropdown{position:relative}
+.nav-dropdown>summary{list-style:none;cursor:pointer;color:#263650;font-weight:700;display:flex;align-items:center;gap:7px;padding:12px 0}
+.nav-dropdown>summary::-webkit-details-marker{display:none}
+.nav-dropdown>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-4px}
+.nav-dropdown[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.nav-dropdown>summary:hover,.nav-dropdown[open]>summary{color:var(--blue)}
+.dropdown-menu{position:absolute;top:100%;left:0;min-width:280px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:1001}
+.dropdown-menu a{display:block;padding:12px 14px;border-radius:9px;text-decoration:none;color:#263650;font-size:.95rem;font-weight:600;white-space:nowrap}
+.dropdown-menu a:hover,.dropdown-menu a:focus-visible{background:#edf5ff;color:var(--blue)}
+.dropdown-menu .quotation-link{color:#075fc4}
+.nav-toggle{display:none;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font:600 .95rem "Prompt",sans-serif;cursor:pointer}
+@media(max-width:1220px){
+  .nav-toggle{display:inline-flex}
+  .nav{min-height:76px}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - 115px);overflow-y:auto;padding:14px;background:#fff;border:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:var(--shadow);align-items:stretch;gap:4px;flex-direction:column}
+  nav.is-open{display:flex}
+  nav>a,.nav-dropdown>summary{padding:12px 14px;white-space:normal}
+  .dropdown-menu{position:static;min-width:0;box-shadow:none;margin:0 8px 8px;background:#f4f7fb}
+  .dropdown-menu a{white-space:normal}
+  .nav-cta{text-align:center;margin-top:6px}
+}
+@media(max-width:380px){.logo-full{width:175px}.nav{gap:8px}.nav-toggle{padding:8px 10px}}
 </style>
 </head>
 <body>
@@ -193,12 +220,19 @@ footer{padding:42px 0;color:#cbd8e7;background:#031025}
         alt="ADTSpreadsheet Engineering Software"
       >
     </a>
-    <nav aria-label="เมนูหลัก">
+    <button class="nav-toggle" id="navToggle" type="button" aria-controls="mainNav" aria-expanded="false">☰ เมนู</button>
+    <nav id="mainNav" aria-label="เมนูหลัก">
       <a href="/about/">เกี่ยวกับ ADTSpreadsheet</a>
       <a href="/seminar/">อบรมและสัมมนา</a>
       <a href="/software/">ADT Software</a>
-      <a href="/services/">บริการวิศวกรรม</a>
-      <a href="/portfolio/">ผลงานออกแบบ</a>
+      <details class="nav-dropdown" id="engineeringDropdown">
+        <summary>บริการวิศวกรรม</summary>
+        <div class="dropdown-menu">
+          <a href="/services/">ขอบเขตการให้บริการ</a>
+          <a href="/portfolio/">ผลงานออกแบบ</a>
+          <a class="quotation-link" href="/quotation/">ขอใบเสนอราคางานออกแบบ</a>
+        </div>
+      </details>
       <a href="/articles/">บทความวิศวกรรม</a>
       <a href="/contact/">ติดต่อเรา</a>
       <a class="nav-cta" href="/member/">สมัครสมาชิก</a>
@@ -483,6 +517,33 @@ document.addEventListener("DOMContentLoaded",()=>{
   loadSeminarStats();
   setInterval(loadSeminarStats,60000);
 });
+</script>
+<script>
+(function initNavigation(){
+  const nav = document.getElementById("mainNav");
+  const toggle = document.getElementById("navToggle");
+  const dropdown = document.getElementById("engineeringDropdown");
+  const mobile = window.matchMedia("(max-width:1220px)");
+  function closeNav(){
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    dropdown.open = false;
+  }
+  toggle.addEventListener("click", () => {
+    if(nav.classList.contains("is-open")) closeNav();
+    else { nav.classList.add("is-open"); toggle.setAttribute("aria-expanded", "true"); }
+  });
+  document.addEventListener("click", event => {
+    if(!dropdown.contains(event.target)) dropdown.open = false;
+    if(!nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
+  });
+  document.addEventListener("keydown", event => {
+    if(event.key !== "Escape") return;
+    if(dropdown.open){ dropdown.open = false; dropdown.querySelector("summary").focus(); }
+    else if(nav.classList.contains("is-open")){ closeNav(); toggle.focus(); }
+  });
+  mobile.addEventListener("change", closeNav);
+})();
 </script>
 </body>
 </html>
