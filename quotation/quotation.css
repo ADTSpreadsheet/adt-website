@@ -1,3 +1,597 @@
-*{box-sizing:border-box} [hidden]{display:none!important} body{margin:0;font:16px/1.65 system-ui,Tahoma,sans-serif;color:#182c42;background:#f2f5f9} header,footer{background:#102942;color:white} nav{max-width:1050px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:16px} nav a{color:white;text-decoration:none}.brand{font-size:24px;font-weight:800}.brand small{font-size:11px;display:block}.hero{max-width:1050px;margin:auto;padding:40px 20px 55px}.hero span{color:#8cc8ff;font-size:13px;letter-spacing:1px}h1{font-size:clamp(28px,5vw,44px);margin:10px 0}main{max-width:1000px;margin:24px auto;padding:0 16px}section{background:white;border:1px solid #dce5ee;border-radius:12px;padding:24px;margin-bottom:18px}h2{font-size:21px;margin:0 0 18px;color:#174d7d}.grid,.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}label{display:block;font-weight:600;margin-bottom:12px}input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:11px;margin-top:6px;border:1px solid #b9c8d7;border-radius:6px;background:white;font:inherit;color:inherit}textarea{min-height:90px;resize:vertical}.check{display:flex;align-items:flex-start;gap:10px;font-weight:400}.check input{margin-top:6px;accent-color:#1766a6}button{background:#14568c;color:white;border:0;border-radius:8px;padding:14px 20px;font:inherit;font-weight:700;cursor:pointer;width:100%}button:hover{background:#103e65}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #69aee9;outline-offset:2px}output,aside{display:block;background:#e7f0fa;padding:14px;border-radius:8px;margin-bottom:16px}.muted{color:#526579}footer{text-align:center;padding:28px}#summary p{margin:5px 0}@media(max-width:600px){.grid,.checks{grid-template-columns:1fr}section{padding:16px}nav{align-items:flex-start}}
 
-.service-groups{display:grid;gap:16px;margin-bottom:20px}.service-group{border:1px solid #dce5ee;border-radius:10px;padding:18px;margin:0;min-width:0}.service-group legend{font-weight:700;color:#174d7d;padding:0 8px}.service-group .select-all{border-bottom:1px solid #dce5ee;padding-bottom:10px;font-weight:700}.service-group .check{margin-bottom:4px}.service-group .checks{gap:10px 20px}.service-group small{display:block;color:#526579;margin-bottom:12px}.service-group .check input{flex-shrink:0;width:18px;height:18px}#summary h3{color:#174d7d;margin-bottom:6px}#summary ul{margin-top:0}@media(max-width:600px){.service-group{padding:12px}}
+/* ==================================================
+   ADT CIVIL BUILDING & TECHNOLOGY CO., LTD.
+   QUOTATION REQUEST
+   Version 1.2
+   ================================================== */
+
+/* 01 — GLOBAL SETTINGS */
+
+:root {
+    --primary: #174b75;
+    --primary-dark: #0b223d;
+    --accent: #2878b8;
+    --text: #243447;
+    --muted: #64748b;
+    --border: #d5dee8;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Sarabun", "Segoe UI", Tahoma, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text);
+
+    background-color: #eaf0f7;
+    background-image: url("/assets/images/quotation-bg.png");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* 02 — HEADER & NAVIGATION */
+
+header {
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #0b223d,
+        #174b75
+    );
+    box-shadow: 0 4px 18px rgba(10, 35, 65, 0.15);
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+nav a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #b9dcff;
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+}
+
+/* 03 — HERO SECTION */
+
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 28px;
+}
+
+.hero span {
+    color: #a7d3ff;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.hero h1 {
+    margin: 12px 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.4;
+    color: #ffffff;
+}
+
+.hero p {
+    max-width: 800px;
+    margin: 12px 0 0;
+    color: #dce8f5;
+    font-size: 16px;
+}
+
+/* 04 — MAIN CONTAINER */
+
+main {
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    margin: 32px auto 60px;
+}
+
+main aside {
+    padding: 15px 20px;
+    margin-bottom: 22px;
+    color: #174b75;
+    background: rgba(235, 246, 255, 0.95);
+    border: 1px solid #b9d5ed;
+    border-left: 4px solid #2878b8;
+    border-radius: 8px;
+}
+
+/* 05 — FORM SECTION */
+
+form {
+    margin: 0;
+}
+
+section {
+    margin-bottom: 22px;
+    padding: 26px;
+
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(180, 195, 215, 0.55);
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 20px rgba(20, 50, 90, 0.07),
+        0 1px 3px rgba(20, 50, 90, 0.04);
+}
+
+section h2 {
+    margin: 0 0 20px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+section h3 {
+    margin: 18px 0 12px;
+    font-size: 17px;
+    color: var(--primary);
+}
+
+section p {
+    margin: 8px 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+.full,
+.full-width,
+.span-2 {
+    grid-column: 1 / -1;
+}
+
+/* 06 — FORM INPUTS */
+
+label {
+    display: block;
+    min-width: 0;
+    margin-bottom: 12px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+}
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 7px;
+    padding: 11px 13px;
+
+    color: var(--text);
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+
+    outline: none;
+    transition: border-color 0.2s,
+                box-shadow 0.2s;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(40,120,184,0.10);
+}
+
+input[readonly] {
+    background: #edf5fc;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* 07 — CHECKBOX & SERVICE GROUPS */
+
+.checks,
+.service-items,
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 22px;
+}
+
+.check,
+.checks label,
+.service-items label,
+.service-grid label,
+fieldset label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 7px 5px;
+    margin: 0;
+    font-weight: 400;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.check input,
+.checks input,
+fieldset input[type="checkbox"] {
+    margin-top: 3px;
+}
+
+.check:hover,
+.checks label:hover,
+.service-items label:hover,
+.service-grid label:hover,
+fieldset label:hover {
+    background: #edf5fc;
+}
+
+#services {
+    display: block;
+    width: 100%;
+}
+
+fieldset,
+.service-group {
+    min-width: 0;
+    margin: 0 0 24px;
+    padding: 18px;
+
+    background: rgba(255,255,255,0.85);
+    border: 1px solid #d8e1eb;
+    border-radius: 10px;
+}
+
+fieldset legend {
+    padding: 0 10px;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 16px;
+}
+
+fieldset small,
+.service-group small {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.select-all,
+.group-select-all,
+.service-select-all {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 5px;
+    margin-bottom: 10px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    border-bottom: 1px solid #dce4ec;
+}
+
+.service-count,
+#service-count,
+#serviceCount,
+#selectedCount {
+    padding: 12px 16px;
+    margin-top: 14px;
+    color: var(--primary);
+    background: #edf5fc;
+    border: 1px solid #d5e5f4;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+/* 08 — DYNAMIC PROJECT DETAILS */
+
+#dynamic,
+#dynamicFields,
+#dynamic-fields,
+#extraFields,
+.project-details {
+    min-width: 0;
+}
+
+.area-display,
+.area-box {
+    padding: 16px;
+    margin: 12px 0;
+    background: #edf5fc;
+    color: var(--primary);
+    border: 1px solid #d2e4f4;
+    border-radius: 8px;
+}
+
+/* 09 — SUBMIT BUTTON */
+
+button,
+.btn {
+    display: inline-block;
+    padding: 13px 24px;
+
+    color: #ffffff;
+    background: linear-gradient(
+        135deg,
+        #174b75,
+        #2878b8
+    );
+
+    border: 0;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s,
+                box-shadow 0.2s,
+                transform 0.2s;
+}
+
+button:hover,
+.btn:hover {
+    background: #103b60;
+    box-shadow: 0 4px 14px rgba(23,75,117,0.20);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button[type="submit"] {
+    width: 100%;
+    min-height: 54px;
+    margin-top: 18px;
+    font-size: 17px;
+}
+
+/* 10 — ASSESSMENT RESULT */
+
+#result {
+    margin-top: 30px;
+    padding: 30px;
+
+    background: rgba(255,255,255,0.98);
+    border: 1px solid #b9d5ed;
+    border-top: 5px solid var(--primary);
+    border-radius: 12px;
+}
+
+#result h2 {
+    color: var(--primary);
+}
+
+#summary {
+    padding: 18px;
+    background: #f1f6fb;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+#summary p {
+    margin: 5px 0;
+}
+
+#checklist {
+    padding-left: 25px;
+}
+
+#checklist li {
+    margin-bottom: 8px;
+}
+
+#result ul {
+    line-height: 1.8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* 11 — GENERAL TEXT */
+
+small,
+.muted,
+.note,
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+a {
+    color: var(--primary);
+}
+
+/* 12 — FOOTER */
+
+footer {
+    padding: 30px 20px;
+    text-align: center;
+    color: #dbe8f5;
+    background: rgba(11,34,61,0.97);
+    border-top: 3px solid #2878b8;
+}
+
+footer a {
+    color: #c6e2ff;
+}
+
+/* 13 — TABLET RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    main {
+        width: calc(100% - 32px);
+        margin-top: 24px;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    .hero {
+        padding: 35px 24px;
+    }
+}
+
+/* 14 — MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+
+    main {
+        width: calc(100% - 20px);
+        margin: 18px auto 35px;
+    }
+
+    nav {
+        padding: 15px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        font-size: 25px;
+    }
+
+    .brand small {
+        font-size: 9px;
+    }
+
+    .hero {
+        padding: 28px 18px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    section {
+        padding: 16px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.98);
+    }
+
+    section h2 {
+        font-size: 18px;
+    }
+
+    .grid,
+    .checks,
+    .service-items,
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    fieldset,
+    .service-group {
+        padding: 12px;
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    #result {
+        padding: 18px;
+    }
+
+    button[type="submit"] {
+        font-size: 15px;
+    }
+}
+
+/* ==================================================
+   END OF ADT QUOTATION CSS — VERSION 1.2
+   ================================================== */
